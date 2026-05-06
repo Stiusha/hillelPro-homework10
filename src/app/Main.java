@@ -13,8 +13,10 @@ public class Main {
             System.out.println("RESULT: Success");
             String content = handler.readFileUsingBR(BASE_PATH + fileName);
             System.out.println("FILE CONTENT: " + content);
+            content = handler.readFileUsingFR(BASE_PATH + fileName);
+            System.out.println("FILE CONTENT: " + content);
         } catch (Exception e) {
-            System.out.println("RESULT: Error");
+            System.out.println("Error: " + e.getMessage());
         }
     }
 }

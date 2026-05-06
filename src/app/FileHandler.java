@@ -12,7 +12,7 @@ public class FileHandler {
         try (FileWriter fileWriter = new FileWriter(filePath)) {
             fileWriter.write(fileContent);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Error writing to file by path: " + filePath, e);
         }
     }
 
@@ -26,7 +26,7 @@ public class FileHandler {
             }
             return stringBuilder.toString();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Error reading file by path: " + filePath, e);
         }
     }
 
@@ -35,7 +35,7 @@ public class FileHandler {
              BufferedReader reader = new BufferedReader(fileReader)) {
             return reader.lines().collect(Collectors.joining("\n"));
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Error reading file by path: " + filePath, e);
         }
     }
 }
